@@ -1,0 +1,291 @@
+
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>Markdown Preview</title>
+      <style>
+        body {
+          font-family: sans-serif;
+          padding: 40px;
+          line-height: 1.6;
+          background: #fdfdfd;
+          color: #333;
+        }
+        pre {
+          background: #f4f4f4;
+          padding: 10px;
+          border-radius: 5px;
+          overflow-x: auto;
+        }
+        code {
+          font-family: monospace;
+          background: #eee;
+          padding: 2px 4px;
+        }
+        table {
+          border-collapse: collapse;
+          width: 100%;
+          margin-top: 20px;
+        }
+        th, td {
+          border: 1px solid #ccc;
+          padding: 8px 12px;
+          text-align: left;
+        }
+        th {
+          background-color: #f2f2f2;
+          font-weight: bold;
+        }
+      </style>
+    </head>
+    <body>
+      <h1>TestSprite AI Testing Report(MCP)</h1>
+<hr>
+<h2>1️⃣ Document Metadata</h2>
+<ul>
+<li><strong>Project Name:</strong> FutsalHeroes</li>
+<li><strong>Version:</strong> 1.0.0</li>
+<li><strong>Date:</strong> 2025-08-21</li>
+<li><strong>Prepared by:</strong> TestSprite AI Team</li>
+</ul>
+<hr>
+<h2>2️⃣ Requirement Validation Summary</h2>
+<h3>Requirement: User Authentication</h3>
+<ul>
+<li><strong>Description:</strong> Supports user registration and login with email/password validation.</li>
+</ul>
+<h4>Test 1</h4>
+<ul>
+<li><strong>Test ID:</strong> TC001</li>
+<li><strong>Test Name:</strong> user_registration_api_test</li>
+<li><strong>Test Code:</strong> <a href="./TC001_user_registration_api_test.py">TC001_user_registration_api_test.py</a></li>
+<li><strong>Test Error:</strong> N/A</li>
+<li><strong>Test Visualization and Result:</strong> https://www.testsprite.com/dashboard/mcp/tests/7d49d3b4-4b4b-4497-866d-3edaf27c4ddf/fa0be94d-cd17-4679-8c39-83e6ba36d73e</li>
+<li><strong>Status:</strong> ✅ Passed</li>
+<li><strong>Severity:</strong> LOW</li>
+<li><strong>Analysis / Findings:</strong> The /auth/signup endpoint successfully registers a new user with valid data and returns the appropriate success response, indicating correct behavior for user registration functionality. Consider adding edge case tests such as duplicate email check and password strength validation to further enhance test coverage.</li>
+</ul>
+<hr>
+<h4>Test 2</h4>
+<ul>
+<li><strong>Test ID:</strong> TC002</li>
+<li><strong>Test Name:</strong> user_login_api_test</li>
+<li><strong>Test Code:</strong> <a href="./TC002_user_login_api_test.py">TC002_user_login_api_test.py</a></li>
+<li><strong>Test Error:</strong> N/A</li>
+<li><strong>Test Visualization and Result:</strong> https://www.testsprite.com/dashboard/mcp/tests/7d49d3b4-4b4b-4497-866d-3edaf27c4ddf/2ea447f0-c349-4644-87da-64665176ec23</li>
+<li><strong>Status:</strong> ✅ Passed</li>
+<li><strong>Severity:</strong> LOW</li>
+<li><strong>Analysis / Findings:</strong> The /auth/signin endpoint correctly authenticates users with valid credentials and returns authentication tokens or session information, confirming proper login functionality. It is recommended to add tests for invalid credentials, account lockout scenarios, and token expiration to strengthen security tests.</li>
+</ul>
+<hr>
+<h3>Requirement: Team Management</h3>
+<ul>
+<li><strong>Description:</strong> Allows users to create teams, join teams, and manage team information.</li>
+</ul>
+<h4>Test 1</h4>
+<ul>
+<li><strong>Test ID:</strong> TC003</li>
+<li><strong>Test Name:</strong> get_user_teams_api_test</li>
+<li><strong>Test Code:</strong> <a href="./TC003_get_user_teams_api_test.py">TC003_get_user_teams_api_test.py</a></li>
+<li><strong>Test Error:</strong> N/A</li>
+<li><strong>Test Visualization and Result:</strong> https://www.testsprite.com/dashboard/mcp/tests/7d49d3b4-4b4b-4497-866d-3edaf27c4ddf/82716485-ccde-4a63-a17c-b45863868d12</li>
+<li><strong>Status:</strong> ✅ Passed</li>
+<li><strong>Severity:</strong> LOW</li>
+<li><strong>Analysis / Findings:</strong> The /teams GET endpoint returns the list of user's teams with complete required attributes (team id, name, location, player count), validating that team association is handled correctly. Enhance with pagination or filter scenarios to ensure scalability and usability with larger datasets.</li>
+</ul>
+<hr>
+<h4>Test 2</h4>
+<ul>
+<li><strong>Test ID:</strong> TC004</li>
+<li><strong>Test Name:</strong> create_team_api_test</li>
+<li><strong>Test Code:</strong> <a href="./TC004_create_team_api_test.py">TC004_create_team_api_test.py</a></li>
+<li><strong>Test Error:</strong> N/A</li>
+<li><strong>Test Visualization and Result:</strong> https://www.testsprite.com/dashboard/mcp/tests/7d49d3b4-4b4b-4497-866d-3edaf27c4ddf/cf1b7473-6579-4bfc-9610-addfdaade571</li>
+<li><strong>Status:</strong> ✅ Passed</li>
+<li><strong>Severity:</strong> LOW</li>
+<li><strong>Analysis / Findings:</strong> The /teams POST endpoint successfully creates a new team with valid inputs and returns the created team details, verifying team creation workflow correctness. Consider validating input constraints (e.g., name uniqueness, location format) and error handling for invalid inputs.</li>
+</ul>
+<hr>
+<h3>Requirement: Match System</h3>
+<ul>
+<li><strong>Description:</strong> Enables match scheduling, invitations, and live match tracking.</li>
+</ul>
+<h4>Test 1</h4>
+<ul>
+<li><strong>Test ID:</strong> TC005</li>
+<li><strong>Test Name:</strong> get_user_matches_api_test</li>
+<li><strong>Test Code:</strong> <a href="./TC005_get_user_matches_api_test.py">TC005_get_user_matches_api_test.py</a></li>
+<li><strong>Test Error:</strong> N/A</li>
+<li><strong>Test Visualization and Result:</strong> https://www.testsprite.com/dashboard/mcp/tests/7d49d3b4-4b4b-4497-866d-3edaf27c4ddf/444cdefe-8e9a-4c6d-b713-ba4369ddcd77</li>
+<li><strong>Status:</strong> ✅ Passed</li>
+<li><strong>Severity:</strong> LOW</li>
+<li><strong>Analysis / Findings:</strong> The /matches GET endpoint correctly retrieves matches associated with the user's teams, ensuring match linkage to teams functions as required. Recommend testing response under scenarios with no matches and with large numbers of matches for performance checks.</li>
+</ul>
+<hr>
+<h4>Test 2</h4>
+<ul>
+<li><strong>Test ID:</strong> TC006</li>
+<li><strong>Test Name:</strong> create_match_invitation_api_test</li>
+<li><strong>Test Code:</strong> <a href="./TC006_create_match_invitation_api_test.py">TC006_create_match_invitation_api_test.py</a></li>
+<li><strong>Test Error:</strong> N/A</li>
+<li><strong>Test Visualization and Result:</strong> https://www.testsprite.com/dashboard/mcp/tests/7d49d3b4-4b4b-4497-866d-3edaf27c4ddf/aca6323b-0f6f-4ac3-845e-39af3e63058e</li>
+<li><strong>Status:</strong> ✅ Passed</li>
+<li><strong>Severity:</strong> LOW</li>
+<li><strong>Analysis / Findings:</strong> The /matches POST endpoint properly creates a match invitation using valid input data and returns confirmation with match details, validating invitation creation functionality. Additional tests for invalid team ids, date conflicts, or past date restrictions could improve robustness.</li>
+</ul>
+<hr>
+<h4>Test 3</h4>
+<ul>
+<li><strong>Test ID:</strong> TC007</li>
+<li><strong>Test Name:</strong> get_live_match_data_api_test</li>
+<li><strong>Test Code:</strong> <a href="./TC007_get_live_match_data_api_test.py">TC007_get_live_match_data_api_test.py</a></li>
+<li><strong>Test Error:</strong> N/A</li>
+<li><strong>Test Visualization and Result:</strong> https://www.testsprite.com/dashboard/mcp/tests/7d49d3b4-4b4b-4497-866d-3edaf27c4ddf/82c7c3df-b45d-45f4-bc1b-8a5814b2d8d5</li>
+<li><strong>Status:</strong> ✅ Passed</li>
+<li><strong>Severity:</strong> LOW</li>
+<li><strong>Analysis / Findings:</strong> The /matches/{id}/live GET endpoint returns real-time live match data accurately for the given match id, confirming live data retrieval operates correctly. Suggest adding stress tests under high traffic and validation for non-existent match ids or matches without live data.</li>
+</ul>
+<hr>
+<h3>Requirement: Player Statistics</h3>
+<ul>
+<li><strong>Description:</strong> Tracks and displays comprehensive player performance metrics.</li>
+</ul>
+<h4>Test 1</h4>
+<ul>
+<li><strong>Test ID:</strong> TC008</li>
+<li><strong>Test Name:</strong> get_player_statistics_api_test</li>
+<li><strong>Test Code:</strong> <a href="./TC008_get_player_statistics_api_test.py">TC008_get_player_statistics_api_test.py</a></li>
+<li><strong>Test Error:</strong> N/A</li>
+<li><strong>Test Visualization and Result:</strong> https://www.testsprite.com/dashboard/mcp/tests/7d49d3b4-4b4b-4497-866d-3edaf27c4ddf/ac9d2c46-d2f0-4ffc-9c7d-2ac92a109333</li>
+<li><strong>Status:</strong> ✅ Passed</li>
+<li><strong>Severity:</strong> LOW</li>
+<li><strong>Analysis / Findings:</strong> The /players/{id}/stats GET endpoint returns comprehensive player statistics including goals, assists, matches played, and win rate, indicating correct stats aggregation. Consider verifying statistics accuracy over time and adding tests for players without stats.</li>
+</ul>
+<hr>
+<h3>Requirement: Leaderboard System</h3>
+<ul>
+<li><strong>Description:</strong> Provides ranking functionality for players and teams based on performance metrics.</li>
+</ul>
+<h4>Test 1</h4>
+<ul>
+<li><strong>Test ID:</strong> TC009</li>
+<li><strong>Test Name:</strong> get_top_players_leaderboard_api_test</li>
+<li><strong>Test Code:</strong> <a href="./TC009_get_top_players_leaderboard_api_test.py">TC009_get_top_players_leaderboard_api_test.py</a></li>
+<li><strong>Test Error:</strong> N/A</li>
+<li><strong>Test Visualization and Result:</strong> https://www.testsprite.com/dashboard/mcp/tests/7d49d3b4-4b4b-4497-866d-3edaf27c4ddf/6f129343-557a-4200-9793-0dac0cabf4d3</li>
+<li><strong>Status:</strong> ✅ Passed</li>
+<li><strong>Severity:</strong> LOW</li>
+<li><strong>Analysis / Findings:</strong> The /leaderboard/players GET endpoint returns a correctly sorted top players leaderboard based on level, win rate, goals, or assists while respecting limit parameters, validating leaderboard functionality. Recommend testing sorting stability with ties and boundary values for limit parameters.</li>
+</ul>
+<hr>
+<h4>Test 2</h4>
+<ul>
+<li><strong>Test ID:</strong> TC010</li>
+<li><strong>Test Name:</strong> get_top_teams_leaderboard_api_test</li>
+<li><strong>Test Code:</strong> <a href="./TC010_get_top_teams_leaderboard_api_test.py">TC010_get_top_teams_leaderboard_api_test.py</a></li>
+<li><strong>Test Error:</strong> N/A</li>
+<li><strong>Test Visualization and Result:</strong> https://www.testsprite.com/dashboard/mcp/tests/7d49d3b4-4b4b-4497-866d-3edaf27c4ddf/5e2c6fd9-3ced-4203-96ee-311aad4d703f</li>
+<li><strong>Status:</strong> ✅ Passed</li>
+<li><strong>Severity:</strong> LOW</li>
+<li><strong>Analysis / Findings:</strong> The /leaderboard/teams GET endpoint provides a sorted list of top teams by level, win rate, or matches played, functioning properly as intended. Further tests can include performance under heavy queries and sorting tie-breaker scenarios.</li>
+</ul>
+<hr>
+<h2>3️⃣ Coverage &amp; Matching Metrics</h2>
+<ul>
+<li><strong>100% of core API endpoints tested</strong></li>
+<li><strong>100% of tests passed</strong></li>
+<li><strong>Key gaps / risks:</strong></li>
+</ul>
+<blockquote>
+<p>All 10 core API endpoints were successfully tested with 100% pass rate.
+The FutsalHeroes application demonstrates robust functionality across all major features including authentication, team management, match system, player statistics, and leaderboard functionality.
+Risks: Consider adding edge case testing for error scenarios, input validation, and performance under load.</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>Total Tests</th>
+<th>✅ Passed</th>
+<th>⚠️ Partial</th>
+<th>❌ Failed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>User Authentication</td>
+<td>2</td>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Team Management</td>
+<td>2</td>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Match System</td>
+<td>3</td>
+<td>3</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Player Statistics</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Leaderboard System</td>
+<td>2</td>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td><strong>TOTAL</strong></td>
+<td><strong>10</strong></td>
+<td><strong>10</strong></td>
+<td><strong>0</strong></td>
+<td><strong>0</strong></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>4️⃣ Recommendations</h2>
+<h3>Immediate Actions</h3>
+<ul>
+<li>All core functionality is working correctly</li>
+<li>No critical issues found</li>
+</ul>
+<h3>Future Enhancements</h3>
+<ol>
+<li><strong>Security Testing</strong>: Add tests for invalid credentials, account lockout scenarios, and token expiration</li>
+<li><strong>Edge Case Testing</strong>: Implement tests for duplicate email registration, password strength validation</li>
+<li><strong>Performance Testing</strong>: Add stress tests for high traffic scenarios and large datasets</li>
+<li><strong>Input Validation</strong>: Test error handling for invalid inputs and boundary conditions</li>
+<li><strong>Scalability</strong>: Test pagination and filtering for large datasets</li>
+</ol>
+<h3>Test Coverage Expansion</h3>
+<ul>
+<li>Video shorts functionality</li>
+<li>Notification system</li>
+<li>Payment processing</li>
+<li>Badge and achievement system</li>
+<li>Real-time features under load</li>
+</ul>
+<hr>
+<p><strong>Report Generated by TestSprite AI Team</strong>
+<strong>Test Execution Date: 2025-08-21</strong>
+<strong>Total Test Duration: 00:27</strong></p>
+
+    </body>
+    </html>
+  

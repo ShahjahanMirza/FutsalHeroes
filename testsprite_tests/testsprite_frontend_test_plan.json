@@ -1,0 +1,512 @@
+[
+  {
+    "id": "TC001",
+    "title": "User Registration with Valid Data",
+    "description": "Verify that a new user can successfully register with valid email, password, full name, and username.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to signup page"
+      },
+      {
+        "type": "action",
+        "description": "Enter valid email, password, full name, and username"
+      },
+      {
+        "type": "action",
+        "description": "Submit registration form"
+      },
+      {
+        "type": "assertion",
+        "description": "Confirm successful registration and redirect to login or main app interface"
+      }
+    ]
+  },
+  {
+    "id": "TC002",
+    "title": "User Registration with Invalid Email Format",
+    "description": "Verify that user registration fails when an invalid email format is provided.",
+    "category": "error handling",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to signup page"
+      },
+      {
+        "type": "action",
+        "description": "Enter invalid email format, valid password, full name, and username"
+      },
+      {
+        "type": "action",
+        "description": "Submit registration form"
+      },
+      {
+        "type": "assertion",
+        "description": "Confirm error message for invalid email format is displayed and registration is blocked"
+      }
+    ]
+  },
+  {
+    "id": "TC003",
+    "title": "User Login with Correct Credentials",
+    "description": "Verify that users can login successfully with correct email and password.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to login page"
+      },
+      {
+        "type": "action",
+        "description": "Input valid registered email and correct password"
+      },
+      {
+        "type": "action",
+        "description": "Click on login button"
+      },
+      {
+        "type": "assertion",
+        "description": "User is authenticated and taken to main tabbed interface"
+      }
+    ]
+  },
+  {
+    "id": "TC004",
+    "title": "User Login with Incorrect Password",
+    "description": "Verify login fails when incorrect password is provided for a registered email.",
+    "category": "error handling",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to login page"
+      },
+      {
+        "type": "action",
+        "description": "Input valid registered email and incorrect password"
+      },
+      {
+        "type": "action",
+        "description": "Click on login button"
+      },
+      {
+        "type": "assertion",
+        "description": "Display error message for incorrect credentials and deny login"
+      }
+    ]
+  },
+  {
+    "id": "TC005",
+    "title": "Profile Update Persistence",
+    "description": "Verify that updates to user profile fields including full name, bio, position, and avatar URL persist after saving and reloading profile.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Login to app and navigate to profile tab"
+      },
+      {
+        "type": "action",
+        "description": "Edit profile fields: full name, bio, position, and set a valid avatar URL"
+      },
+      {
+        "type": "action",
+        "description": "Save the profile changes"
+      },
+      {
+        "type": "action",
+        "description": "Reload profile page"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify updated profile fields are displayed correctly"
+      }
+    ]
+  },
+  {
+    "id": "TC006",
+    "title": "Create New Team with Valid Data",
+    "description": "Verify user can create a new team with valid team name, location, and description.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Login and navigate to Teams tab"
+      },
+      {
+        "type": "action",
+        "description": "Select option to create a new team"
+      },
+      {
+        "type": "action",
+        "description": "Input valid team name, location, and description"
+      },
+      {
+        "type": "action",
+        "description": "Submit the create team form"
+      },
+      {
+        "type": "assertion",
+        "description": "New team is created successfully and appears in user's teams list"
+      }
+    ]
+  },
+  {
+    "id": "TC007",
+    "title": "Join Team via QR Code Invitation",
+    "description": "Verify user can join an existing team by scanning a valid QR code that invites to the team.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Login and navigate to Teams tab"
+      },
+      {
+        "type": "action",
+        "description": "Open QR code scanner and scan valid team join QR code"
+      },
+      {
+        "type": "assertion",
+        "description": "User is added as member of the team and team appears in user's teams list"
+      }
+    ]
+  },
+  {
+    "id": "TC008",
+    "title": "Generate Join QR Code for Team",
+    "description": "Verify team captains can generate and share valid QR codes that users can scan to join the team.",
+    "category": "functional",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Login as team captain and navigate to team details"
+      },
+      {
+        "type": "action",
+        "description": "Select option to generate team join QR code"
+      },
+      {
+        "type": "assertion",
+        "description": "QR code is generated and displayed for sharing"
+      }
+    ]
+  },
+  {
+    "id": "TC009",
+    "title": "Schedule New Match Invitation to Registered Team",
+    "description": "Verify a user can schedule a match invitation to a registered team by specifying date and location.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Login and navigate to Match tab"
+      },
+      {
+        "type": "action",
+        "description": "Create new match invitation selecting home team, away registered team, match date, and location"
+      },
+      {
+        "type": "action",
+        "description": "Submit match invitation"
+      },
+      {
+        "type": "assertion",
+        "description": "Match invitation is created and listed in pending matches for both teams"
+      }
+    ]
+  },
+  {
+    "id": "TC010",
+    "title": "Track Live Match with Real-Time Events",
+    "description": "Verify that live match tracking interface updates in real-time with events such as goals, substitutions, and player position changes.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Start a live match session"
+      },
+      {
+        "type": "action",
+        "description": "Add events in live match: goal scored, player substitution, change player positions"
+      },
+      {
+        "type": "assertion",
+        "description": "Live match screen reflects all events correctly with real-time updates"
+      }
+    ]
+  },
+  {
+    "id": "TC011",
+    "title": "Confirm Match Result by Both Teams",
+    "description": "Verify that match results require confirmation from both participating teams before final recording.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Complete a match and submit the result from one team's side"
+      },
+      {
+        "type": "assertion",
+        "description": "Result pending confirmation from the other team"
+      },
+      {
+        "type": "action",
+        "description": "Confirm match result from other team's side"
+      },
+      {
+        "type": "assertion",
+        "description": "Match result is recorded as final and stats update accordingly"
+      }
+    ]
+  },
+  {
+    "id": "TC012",
+    "title": "Fetch and Display Player Statistics Correctly",
+    "description": "Verify the player statistics page displays accurate performance data, including goals, assists, win rate, matches played, and achievements.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to Stats tab and select a player"
+      },
+      {
+        "type": "assertion",
+        "description": "All statistics data is displayed accurately in cards and charts"
+      }
+    ]
+  },
+  {
+    "id": "TC013",
+    "title": "Leaderboard Sorting and Filtering for Players",
+    "description": "Verify the leaderboards for players support sorting by level, win rate, goals, assists, and allow filtering to view only premium gated content.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to Leaderboard tab and select players leaderboard"
+      },
+      {
+        "type": "action",
+        "description": "Apply sorting options and filters including non-premium and premium content gating"
+      },
+      {
+        "type": "assertion",
+        "description": "Leaderboard updates correctly according to selected sorting and filters, gated content is restricted for non-premium users"
+      }
+    ]
+  },
+  {
+    "id": "TC014",
+    "title": "Leaderboard Sorting and Filtering for Teams",
+    "description": "Verify the teams leaderboard supports sorting by level, win rate, matches played and properly handles filtering with premium gating.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to Leaderboard tab and select teams leaderboard"
+      },
+      {
+        "type": "action",
+        "description": "Apply sorting options and filters with premium gating"
+      },
+      {
+        "type": "assertion",
+        "description": "Leaderboard reflects correct sorted and filtered teams list with proper premium content access"
+      }
+    ]
+  },
+  {
+    "id": "TC015",
+    "title": "Video Shorts Playback for Premium User",
+    "description": "Verify that premium users can view an infinite scroll feed of short futsal videos which play randomly and smoothly.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Login as premium user and navigate to Shorts tab"
+      },
+      {
+        "type": "assertion",
+        "description": "Video shorts feed loads with infinite scroll"
+      },
+      {
+        "type": "assertion",
+        "description": "Videos play automatically in random order without errors or freezing"
+      }
+    ]
+  },
+  {
+    "id": "TC016",
+    "title": "Video Shorts Upload with Valid Constraints",
+    "description": "Verify premium users can upload video shorts adhering to size (max 10MB) and length (max 30 seconds) restrictions successfully.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Login as premium user and open video upload modal"
+      },
+      {
+        "type": "action",
+        "description": "Select or record video respecting max 30 seconds and max 10MB size"
+      },
+      {
+        "type": "action",
+        "description": "Submit video upload with title and description"
+      },
+      {
+        "type": "assertion",
+        "description": "Upload completes successfully and video appears in Shorts feed"
+      }
+    ]
+  },
+  {
+    "id": "TC017",
+    "title": "Video Shorts Upload with Size or Length Violations",
+    "description": "Verify the app prevents uploading videos that exceed size or length constraints and displays relevant error messages.",
+    "category": "error handling",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Login as premium user and open video upload modal"
+      },
+      {
+        "type": "action",
+        "description": "Attempt to upload video exceeding 30 seconds or 10MB"
+      },
+      {
+        "type": "assertion",
+        "description": "Upload is blocked and error message about size or length limits is shown"
+      }
+    ]
+  },
+  {
+    "id": "TC018",
+    "title": "Badge Unlock on Achieving Performance Milestone",
+    "description": "Verify badges are automatically unlocked and displayed when a player or team hits predefined performance milestones.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Simulate or perform match events to meet badge unlocking criteria"
+      },
+      {
+        "type": "assertion",
+        "description": "Badge is awarded and displayed in player/team profile and achievements summary"
+      }
+    ]
+  },
+  {
+    "id": "TC019",
+    "title": "Notification for Match Invitation and Confirmation",
+    "description": "Verify notifications are delivered to users for new match invitations and upon match result confirmations with ability to mark them as read.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Trigger a match invitation to a user"
+      },
+      {
+        "type": "assertion",
+        "description": "User receives a notification alerting about the match invitation"
+      },
+      {
+        "type": "action",
+        "description": "Open app notification center and mark notification as read"
+      },
+      {
+        "type": "assertion",
+        "description": "Notification is marked read and status updates accordingly"
+      }
+    ]
+  },
+  {
+    "id": "TC020",
+    "title": "Premium Membership Status Display and Access Control",
+    "description": "Verify premium membership status is correctly shown on profile screen and premium gated features are accessible only to premium users.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Login as premium user and navigate to profile tab"
+      },
+      {
+        "type": "assertion",
+        "description": "Premium membership card is displayed with relevant details"
+      },
+      {
+        "type": "action",
+        "description": "Access premium gated features like Shorts tab and detailed stats"
+      },
+      {
+        "type": "assertion",
+        "description": "Access is granted to premium features"
+      },
+      {
+        "type": "action",
+        "description": "Login as non-premium user and attempt to access premium gated features"
+      },
+      {
+        "type": "assertion",
+        "description": "Access is denied or redirected to subscription flow"
+      }
+    ]
+  },
+  {
+    "id": "TC021",
+    "title": "Premium Payment Subscription Flow Successful",
+    "description": "Verify user can successfully complete premium subscription payment process and features unlock after payment confirmation.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Login and navigate to premium subscription/payment page"
+      },
+      {
+        "type": "action",
+        "description": "Provide valid payment method details and submit payment"
+      },
+      {
+        "type": "assertion",
+        "description": "Payment is processed successfully and premium features unlock immediately"
+      }
+    ]
+  },
+  {
+    "id": "TC022",
+    "title": "Splash Screen Displays on App Startup",
+    "description": "Verify that the branded splash screen displays correctly on app launch without errors or delays.",
+    "category": "ui",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Launch the application on supported device"
+      },
+      {
+        "type": "assertion",
+        "description": "Splash screen is visible with branding and disappears after loading"
+      }
+    ]
+  }
+]

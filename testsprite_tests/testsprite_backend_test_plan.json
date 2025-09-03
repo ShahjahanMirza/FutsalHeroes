@@ -1,0 +1,52 @@
+[
+  {
+    "id": "TC001",
+    "title": "user_registration_api_test",
+    "description": "Verify that the /auth/signup endpoint successfully registers a new user with valid email, password, full name, and username, and returns appropriate success response."
+  },
+  {
+    "id": "TC002",
+    "title": "user_login_api_test",
+    "description": "Verify that the /auth/signin endpoint allows users to login with valid email and password, and returns authentication tokens or session information."
+  },
+  {
+    "id": "TC003",
+    "title": "get_user_teams_api_test",
+    "description": "Verify that the /teams GET endpoint returns the list of teams the user belongs to, including team id, name, location, and player count."
+  },
+  {
+    "id": "TC004",
+    "title": "create_team_api_test",
+    "description": "Verify that the /teams POST endpoint allows creating a new team with valid name, location, and description, and returns the created team details."
+  },
+  {
+    "id": "TC005",
+    "title": "get_user_matches_api_test",
+    "description": "Verify that the /matches GET endpoint returns the list of matches associated with the user's teams."
+  },
+  {
+    "id": "TC006",
+    "title": "create_match_invitation_api_test",
+    "description": "Verify that the /matches POST endpoint allows creating a match invitation with valid home team id, away team id, match date, and location."
+  },
+  {
+    "id": "TC007",
+    "title": "get_live_match_data_api_test",
+    "description": "Verify that the /matches/{id}/live GET endpoint returns real-time live match data for the specified match id."
+  },
+  {
+    "id": "TC008",
+    "title": "get_player_statistics_api_test",
+    "description": "Verify that the /players/{id}/stats GET endpoint returns comprehensive player statistics including goals, assists, matches played, and win rate."
+  },
+  {
+    "id": "TC009",
+    "title": "get_top_players_leaderboard_api_test",
+    "description": "Verify that the /leaderboard/players GET endpoint returns the top players leaderboard with sorting by level, win rate, goals, or assists, and respects the limit parameter."
+  },
+  {
+    "id": "TC010",
+    "title": "get_top_teams_leaderboard_api_test",
+    "description": "Verify that the /leaderboard/teams GET endpoint returns the top teams leaderboard with sorting by level, win rate, or matches played."
+  }
+]

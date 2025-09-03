@@ -1,0 +1,676 @@
+{
+  "meta": {
+    "project": "FutsalHeroes",
+    "date": "2025-08-17",
+    "prepared_by": "Software Development Manager"
+  },
+  "product_overview": "FutsalHeroes is a comprehensive Expo mobile application for futsal players and teams focused on tracking stats, managing matches and teams, showcasing user-generated video content, and providing rankings through leaderboards and badges. The app supports premium memberships unlocking advanced features like detailed profiles, video uploads, and enhanced stats visibility.",
+  "core_goals": [
+    "Enable users to register, authenticate, and manage their profiles securely.",
+    "Facilitate team creation, joining, and management with QR code-based invitations.",
+    "Provide match scheduling, live match tracking, and confirmation of match results with real-time stat updates.",
+    "Offer a rich player statistics system including performance metrics, achievements, and shareable stats.",
+    "Implement a leaderboard ranking system for both players and teams, accessible with sorting and filtering.",
+    "Support a TikTok-style video Shorts section exclusive to premium members for sharing and viewing futsal videos.",
+    "Incorporate a comprehensive badge and achievement system that rewards player and team milestones.",
+    "Integrate premium membership subscriptions to unlock advanced app features and additional content.",
+    "Provide notification management for match events, achievements, and team activities.",
+    "Include a robust profile management system allowing users to update details and monitor their premium status."
+  ],
+  "key_features": [
+    "Robust Authentication System with email and password-based sign up and sign in.",
+    "Tabbed main interface with Leaderboard, Teams, Match, Shorts, Stats, and Profile sections accessible via bottom navigation.",
+    "Leaderboard with filters by teams or players, multiple sorting options, and premium content gating.",
+    "Team management UI supports creating teams, joining via QR codes, generating join codes, and management of players and matches.",
+    "Live Match system with real-time event tracking, draggable player positioning, substitutions, and mutual score confirmations.",
+    "Video Shorts section exclusive for premium users, with infinite scroll, video upload (capped to 30 seconds/10MB), and randomized playback.",
+    "Detailed player and team statistics cards, charts, and achievement badge displays with sharing capability.",
+    "Badge tier system featuring Common, Rare, Epic, and Legendary badges based on detailed player and team performance metrics.",
+    "Profile screen with editable user info, premium membership card, and sign-out functionality.",
+    "Notification center to alert users on badge unlocks, match invites, score confirmations, and configurable preferences.",
+    "Premium membership access to unlock detailed stats, the Shorts section, and additional app benefits.",
+    "Splash screen for app startup branding."
+  ],
+  "user_flow_summary": [
+    "User launches the app and views splash screen before being prompted to sign in or sign up if unauthenticated.",
+    "Upon login, user lands on main tabbed interface with persistent header showing logo, notifications, and profile shortcut.",
+    "User navigates to Leaderboard tab to browse top players or teams, using search and filters; premium content is gated behind membership.",
+    "In Teams tab, user views their teams, can create a new team or join existing ones via QR code or team code, and access team details with management options for captains.",
+    "From Match tab, user can start a match by inviting a registered team, challenge an unregistered team via a live match screen, and review pending match results for confirmation.",
+    "Premium users access Shorts tab to watch an infinite feed of futsal video shorts or upload new videos representing their team or player profile.",
+    "In Stats tab, user reviews personal performance data, achievements and badges, teams participated in, and shares their stats summary as an image.",
+    "User views and edits their profile, checks premium membership status, and manages sign out from Profile tab.",
+    "Notification system pushes updates related to achievements, match invitations, and confirmations, and users can mark notifications as read.",
+    "Premium payment flow allows users to subscribe and unlock exclusive features like detailed profiles and video shorts."
+  ],
+  "validation_criteria": [
+    "Users must successfully register and login with email and password, including profile management functions.",
+    "Teams can be created, joined via QR code or code, and the QR for team joining can be generated and shared.",
+    "Match invitations can be sent, live matches tracked with real-time stats updates, and final results confirmed by both teams before recording.",
+    "Player and team statistics are accurately retrieved, calculated, and displayed with charts and badges.",
+    "Leaderboard filters and sorting work correctly across players and teams with appropriate premium gating.",
+    "Video Shorts play randomly with infinite scroll and allow premium users to upload capped size and length videos.",
+    "Badges unlock automatically based on player/team performance criteria and are correctly displayed in profiles and stats.",
+    "Notifications for match events, badges, and invites are received and can be marked as read.",
+    "Profile updates (name, city, username, avatar) persist and premium membership status is correctly shown.",
+    "Premium payment processing completes successfully and unlocks associated premium features.",
+    "The app displays a branded splash screen on launch without errors."
+  ],
+  "code_summary": {
+    "tech_stack": [
+      "TypeScript",
+      "React Native",
+      "Expo",
+      "Supabase",
+      "PostgreSQL",
+      "React Navigation",
+      "Expo Router",
+      "Expo Video",
+      "Expo Camera",
+      "React Native Gesture Handler",
+      "React Native Reanimated",
+      "Expo Linear Gradient",
+      "QR Code Libraries"
+    ],
+    "features": [
+      {
+        "name": "Authentication System",
+        "description": "User registration, login, and profile management with Supabase Auth",
+        "files": [
+          "app/auth/login.tsx",
+          "app/auth/signup.tsx",
+          "app/auth/signin.tsx",
+          "contexts/AuthContext.tsx",
+          "services/supabase.ts"
+        ],
+        "api_doc": {
+          "openapi": "3.0.0",
+          "info": {
+            "title": "Authentication API",
+            "version": "1.0.0"
+          },
+          "paths": {
+            "/auth/signup": {
+              "post": {
+                "summary": "User registration",
+                "requestBody": {
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "type": "object",
+                        "properties": {
+                          "email": {
+                            "type": "string"
+                          },
+                          "password": {
+                            "type": "string"
+                          },
+                          "full_name": {
+                            "type": "string"
+                          },
+                          "username": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "/auth/signin": {
+              "post": {
+                "summary": "User login",
+                "requestBody": {
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "type": "object",
+                        "properties": {
+                          "email": {
+                            "type": "string"
+                          },
+                          "password": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "name": "Team Management",
+        "description": "Create, join, and manage futsal teams with QR codes and invitations",
+        "files": [
+          "app/(tabs)/teams.tsx",
+          "app/team-details.tsx",
+          "components/CreateTeam.tsx",
+          "components/TeamManagement.tsx",
+          "components/TeamRoster.tsx",
+          "components/QRGenerator.tsx",
+          "components/QRScanner.tsx"
+        ],
+        "api_doc": {
+          "openapi": "3.0.0",
+          "info": {
+            "title": "Team Management API",
+            "version": "1.0.0"
+          },
+          "paths": {
+            "/teams": {
+              "get": {
+                "summary": "Get user teams",
+                "responses": {
+                  "200": {
+                    "description": "List of teams",
+                    "content": {
+                      "application/json": {
+                        "schema": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              },
+                              "name": {
+                                "type": "string"
+                              },
+                              "location": {
+                                "type": "string"
+                              },
+                              "player_count": {
+                                "type": "number"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "post": {
+                "summary": "Create new team",
+                "requestBody": {
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string"
+                          },
+                          "location": {
+                            "type": "string"
+                          },
+                          "description": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "name": "Match System",
+        "description": "Schedule matches, send invitations, and track live match events",
+        "files": [
+          "app/(tabs)/match.tsx",
+          "app/live-match.tsx",
+          "components/MatchInvitation.tsx",
+          "components/MatchResults.tsx"
+        ],
+        "api_doc": {
+          "openapi": "3.0.0",
+          "info": {
+            "title": "Match System API",
+            "version": "1.0.0"
+          },
+          "paths": {
+            "/matches": {
+              "get": {
+                "summary": "Get matches for user teams",
+                "responses": {
+                  "200": {
+                    "description": "List of matches"
+                  }
+                }
+              },
+              "post": {
+                "summary": "Create match invitation",
+                "requestBody": {
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "type": "object",
+                        "properties": {
+                          "home_team_id": {
+                            "type": "string"
+                          },
+                          "away_team_id": {
+                            "type": "string"
+                          },
+                          "match_date": {
+                            "type": "string"
+                          },
+                          "location": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "/matches/{id}/live": {
+              "get": {
+                "summary": "Get live match data with real-time updates",
+                "parameters": [
+                  {
+                    "name": "id",
+                    "in": "path",
+                    "required": true,
+                    "schema": {
+                      "type": "string"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "name": "Player Statistics",
+        "description": "Track and display player performance metrics, goals, assists, and achievements",
+        "files": [
+          "app/(tabs)/stats.tsx",
+          "app/player-details.tsx",
+          "components/StatsCard.tsx",
+          "components/PerformanceChart.tsx"
+        ],
+        "api_doc": {
+          "openapi": "3.0.0",
+          "info": {
+            "title": "Player Statistics API",
+            "version": "1.0.0"
+          },
+          "paths": {
+            "/players/{id}/stats": {
+              "get": {
+                "summary": "Get comprehensive player statistics",
+                "parameters": [
+                  {
+                    "name": "id",
+                    "in": "path",
+                    "required": true,
+                    "schema": {
+                      "type": "string"
+                    }
+                  }
+                ],
+                "responses": {
+                  "200": {
+                    "description": "Player statistics",
+                    "content": {
+                      "application/json": {
+                        "schema": {
+                          "type": "object",
+                          "properties": {
+                            "goals": {
+                              "type": "number"
+                            },
+                            "assists": {
+                              "type": "number"
+                            },
+                            "matches_played": {
+                              "type": "number"
+                            },
+                            "win_rate": {
+                              "type": "number"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "name": "Leaderboard System",
+        "description": "Ranking system for players and teams based on performance metrics",
+        "files": [
+          "app/(tabs)/leaderboard.tsx"
+        ],
+        "api_doc": {
+          "openapi": "3.0.0",
+          "info": {
+            "title": "Leaderboard API",
+            "version": "1.0.0"
+          },
+          "paths": {
+            "/leaderboard/players": {
+              "get": {
+                "summary": "Get top players leaderboard",
+                "parameters": [
+                  {
+                    "name": "sortBy",
+                    "in": "query",
+                    "schema": {
+                      "type": "string",
+                      "enum": [
+                        "level",
+                        "win_rate",
+                        "goals",
+                        "assists"
+                      ]
+                    }
+                  },
+                  {
+                    "name": "limit",
+                    "in": "query",
+                    "schema": {
+                      "type": "number"
+                    }
+                  }
+                ]
+              }
+            },
+            "/leaderboard/teams": {
+              "get": {
+                "summary": "Get top teams leaderboard",
+                "parameters": [
+                  {
+                    "name": "sortBy",
+                    "in": "query",
+                    "schema": {
+                      "type": "string",
+                      "enum": [
+                        "level",
+                        "win_rate",
+                        "matches"
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "name": "Badge and Achievement System",
+        "description": "Unlock and display achievements based on player performance and milestones",
+        "files": [
+          "components/BadgeSystem.tsx",
+          "data/badgeData.ts"
+        ],
+        "api_doc": {
+          "openapi": "3.0.0",
+          "info": {
+            "title": "Achievement API",
+            "version": "1.0.0"
+          },
+          "paths": {
+            "/achievements/{userId}": {
+              "get": {
+                "summary": "Get user achievements and badges",
+                "parameters": [
+                  {
+                    "name": "userId",
+                    "in": "path",
+                    "required": true,
+                    "schema": {
+                      "type": "string"
+                    }
+                  }
+                ]
+              }
+            },
+            "/achievements/check": {
+              "post": {
+                "summary": "Check and award new badges based on player stats",
+                "requestBody": {
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "type": "object",
+                        "properties": {
+                          "userId": {
+                            "type": "string"
+                          },
+                          "matchStats": {
+                            "type": "object"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "name": "Video Shorts System",
+        "description": "Upload, view, and interact with short futsal videos",
+        "files": [
+          "app/(tabs)/shorts.tsx",
+          "components/ShortsCard.tsx",
+          "components/VideoPlayer.tsx",
+          "components/VideoUploadModal.tsx"
+        ],
+        "api_doc": {
+          "openapi": "3.0.0",
+          "info": {
+            "title": "Video Shorts API",
+            "version": "1.0.0"
+          },
+          "paths": {
+            "/shorts": {
+              "get": {
+                "summary": "Get video shorts feed",
+                "parameters": [
+                  {
+                    "name": "limit",
+                    "in": "query",
+                    "schema": {
+                      "type": "number"
+                    }
+                  }
+                ]
+              },
+              "post": {
+                "summary": "Upload new video short",
+                "requestBody": {
+                  "content": {
+                    "multipart/form-data": {
+                      "schema": {
+                        "type": "object",
+                        "properties": {
+                          "video": {
+                            "type": "string",
+                            "format": "binary"
+                          },
+                          "title": {
+                            "type": "string"
+                          },
+                          "description": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "name": "User Profile Management",
+        "description": "Manage user profiles, settings, and premium status",
+        "files": [
+          "app/(tabs)/profile.tsx",
+          "components/PlayerCard.tsx",
+          "components/PremiumCard.tsx"
+        ],
+        "api_doc": {
+          "openapi": "3.0.0",
+          "info": {
+            "title": "Profile API",
+            "version": "1.0.0"
+          },
+          "paths": {
+            "/profile/{userId}": {
+              "get": {
+                "summary": "Get user profile",
+                "parameters": [
+                  {
+                    "name": "userId",
+                    "in": "path",
+                    "required": true,
+                    "schema": {
+                      "type": "string"
+                    }
+                  }
+                ]
+              },
+              "put": {
+                "summary": "Update user profile",
+                "requestBody": {
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "type": "object",
+                        "properties": {
+                          "full_name": {
+                            "type": "string"
+                          },
+                          "bio": {
+                            "type": "string"
+                          },
+                          "position": {
+                            "type": "string"
+                          },
+                          "avatar_url": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "name": "Notification System",
+        "description": "Send and manage notifications for matches, teams, and achievements",
+        "files": [
+          "app/notifications.tsx",
+          "app/notification-preferences.tsx"
+        ],
+        "api_doc": {
+          "openapi": "3.0.0",
+          "info": {
+            "title": "Notification API",
+            "version": "1.0.0"
+          },
+          "paths": {
+            "/notifications": {
+              "get": {
+                "summary": "Get user notifications",
+                "parameters": [
+                  {
+                    "name": "limit",
+                    "in": "query",
+                    "schema": {
+                      "type": "number"
+                    }
+                  }
+                ]
+              }
+            },
+            "/notifications/{id}/read": {
+              "put": {
+                "summary": "Mark notification as read",
+                "parameters": [
+                  {
+                    "name": "id",
+                    "in": "path",
+                    "required": true,
+                    "schema": {
+                      "type": "string"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "name": "Payment System",
+        "description": "Handle premium subscriptions and payment processing",
+        "files": [
+          "app/payment.tsx"
+        ],
+        "api_doc": {
+          "openapi": "3.0.0",
+          "info": {
+            "title": "Payment API",
+            "version": "1.0.0"
+          },
+          "paths": {
+            "/payments": {
+              "post": {
+                "summary": "Process premium payment",
+                "requestBody": {
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "type": "object",
+                        "properties": {
+                          "amount": {
+                            "type": "number"
+                          },
+                          "payment_method": {
+                            "type": "string"
+                          },
+                          "receipt_image": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}
